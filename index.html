@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kiss Day - Manaar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: radial-gradient(circle at center, #4a001a 0%, #1a0005 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .header {
+            z-index: 10;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4d88;
+            text-shadow: 0 0 15px rgba(255, 77, 136, 0.5);
+        }
+
+        .tap-hint {
+            font-size: 0.9rem;
+            color: #ffb3cc;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* The Love Note Box */
+        .message-box {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 77, 136, 0.2);
+            max-width: 340px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .message-box p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #ffe6ee;
+        }
+
+        /* Digital Kiss Effect */
+        .kiss-mark {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none;
+            z-index: 100;
+            user-select: none;
+            animation: kiss-anim 1.2s ease-out forwards;
+        }
+
+        @keyframes kiss-anim {
+            0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+            30% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+            100% { transform: scale(1) translateY(-100px) rotate(20deg); opacity: 0; }
+        }
+
+        /* Floating particles */
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 77, 136, 0.2);
+            pointer-events: none;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body onclick="createKiss(event)">
+
+    <div id="particles"></div>
+
+    <div class="header">
+        <h1>Kiss Day</h1>
+        <p class="tap-hint">Tap the screen,my love</p>
+    </div>
+
+    <div class="message-box">
+        <p id="kiss-text">
+            Everytime you tap just imagine me kissing you.I cant wait for the days when i can just kiss you in real life rather than on video calls my love. you are my favourite in everyday life. I love you
+        </p>
+    </div>
+
+    <script>
+        // Interactive Kiss Function
+        function createKiss(e) {
+            const kiss = document.createElement('div');
+            kiss.className = 'kiss-mark';
+            kiss.innerHTML = '💋';
+            
+            // Center the kiss on the tap/click
+            kiss.style.left = (e.clientX - 20) + 'px';
+            kiss.style.top = (e.clientY - 20) + 'px';
+            
+            document.body.appendChild(kiss);
+            
+            // Remove after animation
+            setTimeout(() => {
+                kiss.remove();
+            }, 1200);
+        }
+
+        // Background Hearts
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'floating-heart';
+            h.innerHTML = '❤';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = Math.random() * 20 + 10 + 'px';
+            h.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.getElementById('particles').appendChild(h);
+            setTimeout(() => h.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
